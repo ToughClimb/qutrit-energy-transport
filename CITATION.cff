@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying manuscript."
+type: software
+title: "Qutrit Energy Transport"
+version: 1.0.0
+repository-code: https://github.com/ToughClimb/qutrit-energy-transport
+license: MIT
+authors:
+  - family-names: Liang
+    given-names: Hanbing
+  - family-names: Liu
+    given-names: Fujun
+abstract: >-
+  Exact symbolic checks for an integrable three-state chain. The programs
+  verify its regular spectral matrix and energy-current identities, exact
+  thermal transport coefficients, and finite-chain checks of the emergent
+  XXZ effective Hamiltonians.
+keywords:
+  - Yang-Baxter equation
+  - qutrit
+  - ballistic energy transport
+  - thermal Drude weight
+  - XXZ chain
+  - symbolic computation
