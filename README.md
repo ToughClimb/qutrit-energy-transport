@@ -43,3 +43,7 @@ Appendix E describes the computational methods. The scripts check exact polynomi
 ## License and citation
 
 The verification code is available under the [MIT License](LICENSE). Citation metadata is in [CITATION.cff](CITATION.cff).
+
+## AI Use Disclosure
+
+The authors directed this work. OpenAI Codex assisted with verification code, algebra and proofs, and manuscript preparation; Google Gemini assisted with revision review and manuscript editing. The authors are responsible for the code and the accompanying article.
