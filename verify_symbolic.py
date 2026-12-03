@@ -124,7 +124,7 @@ def check_r():
     norm_factor = (z**2 - z + 1)**2 * unitary_polynomial / 9
     adjoint = r.subs(omega, omega**2).T
     zero(adjoint*r - norm_factor*sp.eye(9), 'scalar unitarity', reduce_omega)
-    print('PASS scalar unitarity on the real spectral axis', flush=True)
+    print('PASS scalar unitarity on the real z axis', flush=True)
 
     polynomials, _, _, _, Omega = ring('q,z,w,omega', sp.QQ)
     modulus = Omega**2 + Omega + 1
@@ -181,6 +181,41 @@ def real_coefficients():
                       + sp.kronecker_product(steps[i].T, steps[j]))
     return tuple(h.applyfunc(lambda entry: sp.expand(entry).coeff(q, k))
                  for k in (0, 1, 2))
+
+
+def check_real_gauge():
+    """Verify Eq. (7) real-gauge map and Sec. V closing-bond Z_3^L twist."""
+    h_charge = density()
+    h0, h1, h2 = real_coefficients()
+    h_real = (h0 + q*h1 + q**2*h2).applyfunc(sp.expand)
+    z3 = sp.diag(1, omega, omega**2)
+    z3_inv = sp.diag(1, omega**2, omega)
+    u_loc = sp.diag(1, 1, omega)
+    u_loc_inv = sp.diag(1, 1, omega**2)
+    for j in range(3):
+        gj = (z3**j * u_loc).applyfunc(reduce_omega)
+        gj1 = (z3**(j+1) * u_loc).applyfunc(reduce_omega)
+        gj_dag = (u_loc_inv * z3_inv**j).applyfunc(reduce_omega)
+        gj1_dag = (u_loc_inv * z3_inv**(j+1)).applyfunc(reduce_omega)
+        g = sp.kronecker_product(gj, gj1)
+        g_dag = sp.kronecker_product(gj_dag, gj1_dag)
+        zero((g*h_charge*g_dag - h_real).applyfunc(reduce_omega),
+             f'Eq. (7) real-gauge transform at j={j}', reduce_omega)
+    for length in (3, 4, 5):
+        gl = (z3**length * u_loc).applyfunc(reduce_omega)
+        g1 = (z3 * u_loc).applyfunc(reduce_omega)
+        gl_dag = (u_loc_inv * z3_inv**length).applyfunc(reduce_omega)
+        g1_dag = (u_loc_inv * z3_inv).applyfunc(reduce_omega)
+        g_close = sp.kronecker_product(gl, g1)
+        g_close_dag = sp.kronecker_product(gl_dag, g1_dag)
+        pulled_back = (g_close_dag*h_real*g_close).applyfunc(reduce_omega)
+        twist = sp.kronecker_product(sp.eye(3), (z3**length).applyfunc(reduce_omega))
+        twist_dag = sp.kronecker_product(sp.eye(3), (z3_inv**length).applyfunc(reduce_omega))
+        expected = (twist*h_charge*twist_dag).applyfunc(reduce_omega)
+        zero(pulled_back - expected,
+             f'Sec. V closing-bond Z_3^L twist at L={length}', reduce_omega)
+    print('PASS real-gauge transformation Eq. (7) and Sec. V closing-bond Z_3^L twist',
+          flush=True)
 
 
 def word_index(word, local):
@@ -351,6 +386,7 @@ if __name__ == '__main__':
     parser.add_argument('--small-l', action='store_true', help='also check finite effective blocks')
     arguments = parser.parse_args()
     check_r()
+    check_real_gauge()
     if arguments.small_l:
         check_small_l()
     print('All requested exact checks passed.')

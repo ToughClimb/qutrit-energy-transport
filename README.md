@@ -26,7 +26,7 @@ Each command exits with status zero when its checks pass.
 
 ### Spectral matrix and current conservation
 
-`verify_symbolic.py` checks the charge blocks of Sec. II and the polynomial spectral matrix of Appendix A. It checks regularity at `z = 1`, the trace-normalized additive derivative that recovers the bond Hamiltonian, and the second derivative and two-site operator that enter the local current-conservation identity. It verifies the 243 charge-compatible Yang–Baxter components by reducing their coefficients modulo the cyclotomic relation. The other 486 components vanish by charge conservation. It also checks the scalar unitarity identity on the real spectral axis.
+`verify_symbolic.py` checks the charge blocks of Sec. II and the polynomial spectral matrix of Appendix A. It checks regularity at `z = 1`, the trace-normalized additive derivative that recovers the bond Hamiltonian, and the second derivative and two-site operator that enter the local current-conservation identity. It verifies the 243 charge-compatible Yang–Baxter components by reducing their coefficients modulo the cyclotomic relation. The other 486 components vanish by charge conservation. It also checks the scalar unitarity identity on the positive real `z` axis, the site-dependent real-gauge transformation of Eq. (7) linking the charge-sector and real-gauge bonds, and the closing-bond `Z_3^L` twist of Sec. V.
 
 ### Energy transport
 
